@@ -21,3 +21,7 @@ allure-report/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+.env
+.env.*
+!.env.example
