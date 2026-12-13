@@ -5,12 +5,8 @@ import config.EnvironmentConfig;
 import io.restassured.response.Response;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
 import static io.restassured.RestAssured.given;
 
-/**
- * Handles API requests related to admin operations.
- */
 public class AdminRequestBuilder {
 
     /**
@@ -60,7 +56,6 @@ public class AdminRequestBuilder {
                 .put(Paths.APPROVE_USER, userId);
     }
 
-
     /**
      * Updates a user's role using Super Admin authentication.
      *
@@ -79,8 +74,7 @@ public class AdminRequestBuilder {
         rolePayload.put("role", role);
 
         // Send the authenticated role-update request
-        return given()
-                .spec(ApiConfig.getRequestSpecification())
+        return given().spec(ApiConfig.getRequestSpecification())
 
                 // Attach the Super Admin JWT token
                 .auth()

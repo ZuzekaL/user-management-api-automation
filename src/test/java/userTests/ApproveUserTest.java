@@ -31,8 +31,7 @@ public class ApproveUserTest {
         String password = TestDataGenerator.generatePassword();
 
         // Retrieve the ID of the "Do Not Use" group
-        String groupId =
-                GroupRequestBuilder.getGroupIdByName("Do Not Use");
+        String groupId = GroupRequestBuilder.getGroupIdByName("Do Not Use");
 
         // Build the registration payload
         Map<String, Object> payload =
@@ -46,39 +45,32 @@ public class ApproveUserTest {
                 );
 
         // Register the new user
-        Response registrationResponse =
-                UserRequestBuilder.registerUser(payload);
+        Response registrationResponse = UserRequestBuilder.registerUser(payload);
+        registrationResponse.then().log().all();
 
         // Verify that registration was successful
-        Assert.assertEquals(
-                registrationResponse.getStatusCode(),
+        Assert.assertEquals(registrationResponse.getStatusCode(),
                 201,
                 "User registration should return HTTP 201"
         );
 
         // Extract the newly registered user's ID
-        String userId =
-                registrationResponse.jsonPath().getString("data.id");
+        String userId = registrationResponse.jsonPath().getString("data.id");
 
-        Assert.assertNotNull(
-                userId,
-                "Registered user ID should not be null"
+        Assert.assertNotNull(userId, "Registered user ID should not be null"
         );
 
         // Retrieve the Super Admin authentication token
         String adminToken = AuthManager.getAdminToken();
 
         // Send the approval request
-        Response approvalResponse =
-                AdminRequestBuilder.approveUser(userId, adminToken);
+        Response approvalResponse = AdminRequestBuilder.approveUser(userId, adminToken);
 
         // Print the approval response for inspection
         approvalResponse.then().log().all();
 
         // Verify that the API successfully approved the user
-        Assert.assertEquals(
-                approvalResponse.getStatusCode(),
-                200,
+        Assert.assertEquals(approvalResponse.getStatusCode(), 200,
                 "User approval should return HTTP 200"
         );
 

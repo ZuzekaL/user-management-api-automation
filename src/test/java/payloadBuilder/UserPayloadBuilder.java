@@ -1,28 +1,17 @@
 package payloadBuilder;
-
-
-
-//What is a payload? A payload is the data we send to an API when making a request for example :registration
-
 import java.util.LinkedHashMap;
 import java.util.Map;
+
+//What is a payload? A payload is the data we send to an API when making a request for example :registration
 
 /**
  * Builds request payloads for user-related API operations.
  */
 public class UserPayloadBuilder {
 
-    /**
-     * Creates the request body required to register a new user.
-     *
-     * @param firstName      User's first name.
-     * @param lastName       User's surname.
-     * @param email          User's unique email address.
-     * @param password       User's password.
-     * @param confirmPassword Confirmation of the password.
-     * @param groupId        ID of the selected student group.
-     * @return Map containing the registration request data.
-     */
+
+     // Creates the request body required to register a new user.
+
     public static Map<String, Object> createRegistrationPayload(
             String firstName,
             String lastName,

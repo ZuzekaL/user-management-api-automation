@@ -1,6 +1,4 @@
 package config;
-
-import commons.Paths;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.specification.RequestSpecification;
 

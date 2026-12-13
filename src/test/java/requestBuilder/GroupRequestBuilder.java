@@ -1,9 +1,7 @@
 package requestBuilder;
-
 import commons.Paths;
 import config.ApiConfig;
 import io.restassured.response.Response;
-
 import java.util.List;
 import java.util.Map;
 
@@ -14,11 +12,6 @@ import static io.restassured.RestAssured.given;
  * This class is responsible for communicating with the Groups endpoint.
  */
 public class GroupRequestBuilder {
-    /**
-     * Sends a GET request to retrieve all active student groups.
-     *
-     * @return Response containing the groups retrieved from the API.
-     */
     public static Response getGroups() {
 
         return given()
@@ -41,9 +34,7 @@ public class GroupRequestBuilder {
             throw new RuntimeException("Failed to retrieve groups");
         }
       // Extract the list of groups from the "data" field in the JSON response
-        List<Map<String, Object>> groups =
-                response.jsonPath().getList("data");
-
+        List<Map<String, Object>> groups = response.jsonPath().getList("data");
 
         // Loop through each group returned by the API
         for (Map<String, Object> group : groups) {

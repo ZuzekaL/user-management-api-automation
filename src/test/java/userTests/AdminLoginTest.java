@@ -21,15 +21,12 @@ public class AdminLoginTest {
         Response response = AdminRequestBuilder.adminLogin();
 
         // Verify that the API returns HTTP status code 200
-        Assert.assertEquals(
-                response.getStatusCode(),
-                200,
+        Assert.assertEquals(response.getStatusCode(), 200,
                 "Expected HTTP status 200 for successful admin login"
         );
 
         // Verify that the API reports a successful login
-        Assert.assertTrue(
-                response.jsonPath().getBoolean("success"),
+        Assert.assertTrue(response.jsonPath().getBoolean("success"),
                 "Admin login should be successful"
         );
 
@@ -37,19 +34,15 @@ public class AdminLoginTest {
         String token = response.jsonPath().getString("data.token");
 
         // Verify that the authentication token was returned
-        Assert.assertNotNull(
-                token,
-                "Authentication token should not be null"
+        Assert.assertNotNull(token, "Authentication token should not be null"
         );
 
-        Assert.assertFalse(
-                token.isBlank(),
+        Assert.assertFalse(token.isBlank(),
                 "Authentication token should not be empty"
         );
 
         // Verify that the authenticated email matches the configured admin email
-        Assert.assertEquals(
-                response.jsonPath().getString("data.user.email"),
+        Assert.assertEquals(response.jsonPath().getString("data.user.email"),
                 EnvironmentConfig.getAdminEmail(),
                 "Authenticated email should match the configured admin email"
         );
@@ -71,14 +64,11 @@ public class AdminLoginTest {
         String token = AuthManager.getAdminToken();
 
         // Verify that the token is not null
-        Assert.assertNotNull(
-                token,
-                "Admin token should not be null"
+        Assert.assertNotNull(token, "Admin token should not be null"
         );
 
         // Verify that the token is not empty
-        Assert.assertFalse(
-                token.isBlank(),
+        Assert.assertFalse(token.isBlank(),
                 "Admin token should not be empty"
         );
 

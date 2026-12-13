@@ -27,12 +27,10 @@ public class UserPayloadBuilderTest {
         String password = TestDataGenerator.generatePassword();
 
         // Retrieve the ID of the "Do Not Use" group
-        String groupId =
-                GroupRequestBuilder.getGroupIdByName("Do Not Use");
+        String groupId = GroupRequestBuilder.getGroupIdByName("Do Not Use");
 
         // Build the registration payload
-        Map<String, Object> payload =
-                UserPayloadBuilder.createRegistrationPayload(
+        Map<String, Object> payload = UserPayloadBuilder.createRegistrationPayload(
                         firstName,
                         lastName,
                         email,
@@ -42,8 +40,7 @@ public class UserPayloadBuilderTest {
                 );
 
         // Verify that the payload is not null
-        Assert.assertNotNull(payload,
-                "Registration payload should not be null");
+        Assert.assertNotNull(payload, "Registration payload should not be null");
 
         // Verify that all required fields are present
         Assert.assertEquals(payload.get("firstName"), firstName);
