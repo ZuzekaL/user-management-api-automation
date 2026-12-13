@@ -11,7 +11,7 @@ public class ApiConfig {
     public static RequestSpecification getRequestSpecification() {
 
         return new RequestSpecBuilder()
-                .setBaseUri(Paths.BASE_URL)
+                .setBaseUri(EnvironmentConfig.getBaseUrl())
                 .setContentType(JSON)
                 .setAccept(JSON)
                 .build();

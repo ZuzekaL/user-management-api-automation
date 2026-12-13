@@ -30,4 +30,21 @@ public class UserRequestBuilder {
                 // Send the request to the Register endpoint
                 .post(Paths.REGISTER_USER);
     }
+
+    /**
+     * Logs in a registered user using their email and password.
+     */
+    public static Response loginUser(String email, String password) {
+
+        Map<String, Object> loginPayload = new java.util.LinkedHashMap<>();
+
+        loginPayload.put("email", email);
+        loginPayload.put("password", password);
+
+        return given()
+                .spec(ApiConfig.getRequestSpecification())
+                .body(loginPayload)
+                .when()
+                .post(Paths.LOGIN);
+    }
 }
