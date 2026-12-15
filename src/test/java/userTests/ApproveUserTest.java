@@ -1,5 +1,4 @@
 package userTests;
-
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -11,7 +10,11 @@ import utils.TestDataGenerator;
 import config.AuthManager;
 
 import java.util.Map;
-
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import io.qameta.allure.Allure;
 /**
  * Contains automated tests for admin user approval.
  */
@@ -21,6 +24,11 @@ public class ApproveUserTest {
      * Verifies that the Super Admin can approve
      * a newly registered user.
      */
+
+    @Epic("User Management API")
+    @Feature("User Approval")
+    @Story("Approve Registered User")
+    @Description("Verifies that a newly registered user can be successfully approved by a Super Admin.")
     @Test
     public void approveUserTest() {
 
@@ -34,8 +42,7 @@ public class ApproveUserTest {
         String groupId = GroupRequestBuilder.getGroupIdByName("Do Not Use");
 
         // Build the registration payload
-        Map<String, Object> payload =
-                UserPayloadBuilder.createRegistrationPayload(
+        Map<String, Object> payload = UserPayloadBuilder.createRegistrationPayload(
                         firstName,
                         lastName,
                         email,
@@ -45,7 +52,9 @@ public class ApproveUserTest {
                 );
 
         // Register the new user
-        Response registrationResponse = UserRequestBuilder.registerUser(payload);
+        Response registrationResponse = Allure.step("Register a user for the approval scenario",
+                () -> UserRequestBuilder.registerUser(payload)
+        );
         registrationResponse.then().log().all();
 
         // Verify that registration was successful
@@ -61,18 +70,26 @@ public class ApproveUserTest {
         );
 
         // Retrieve the Super Admin authentication token
-        String adminToken = AuthManager.getAdminToken();
+        String adminToken = Allure.step("Authenticate as Super Admin",
+                () -> AuthManager.getAdminToken()
+        );
 
         // Send the approval request
-        Response approvalResponse = AdminRequestBuilder.approveUser(userId, adminToken);
+        Response approvalResponse = Allure.step("Approve the registered user",
+                () -> AdminRequestBuilder.approveUser(userId, adminToken)
+        );
 
         // Print the approval response for inspection
         approvalResponse.then().log().all();
 
         // Verify that the API successfully approved the user
-        Assert.assertEquals(approvalResponse.getStatusCode(), 200,
-                "User approval should return HTTP 200"
-        );
+        Allure.step("Verify that the user was successfully approved", () -> {
+            Assert.assertEquals(
+                    approvalResponse.getStatusCode(),
+                    200,
+                    "User approval should return HTTP 200"
+            );
+        });
 
         // Print confirmation without exposing credentials or tokens
         System.out.println("User registration approved successfully.");

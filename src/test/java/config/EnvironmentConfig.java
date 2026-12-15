@@ -23,7 +23,13 @@ public class EnvironmentConfig {
      */
     private static String getRequiredValue(String key) {
 
-        String value = dotenv.get(key);
+        // First, check the system environment variables
+        String value = System.getenv(key);
+
+        // If not found, retrieve the value from the .env file
+        if (value == null || value.isBlank()) {
+            value = dotenv.get(key);
+        }
 
         // Stop execution if the configuration value is missing
         if (value == null || value.isBlank()) {

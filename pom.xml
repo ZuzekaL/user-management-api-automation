@@ -86,6 +86,13 @@
                 <version>3.5.4</version>
             </plugin>
 
+            <!-- Allure Maven Plugin: Generates and serves HTML reports -->
+            <plugin>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-maven</artifactId>
+                <version>2.15.0</version>
+            </plugin>
+
         </plugins>
     </build>
 

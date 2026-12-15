@@ -9,23 +9,44 @@ import payloadBuilder.UserPayloadBuilder;
 import utils.TestDataGenerator;
 import config.AuthManager;
 import java.util.Map;
+import io.qameta.allure.Allure;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
 
 /**
  * Tests the process of assigning an Admin role to a user.
  */
 public class UpdateUserRoleTest {
 
+    @Epic("User Management API")
+    @Feature("User Role Management")
+    @Story("Assign Admin Role to User")
+    @Description("Verifies that a newly registered and approved user can be assigned the Admin role, log in successfully, and access their assigned role.")
     @Test
     public void updateUserRoleTest() {
 
         // Generate new user registration details
-        String firstName = TestDataGenerator.generateFirstName();
-        String lastName = TestDataGenerator.generateLastName();
-        String email = TestDataGenerator.generateUniqueEmail();
-        String password = TestDataGenerator.generatePassword();
+        String[] userDetails = Allure.step(
+                "Generate unique user registration details",
+                () -> new String[] {
+                        TestDataGenerator.generateFirstName(),
+                        TestDataGenerator.generateLastName(),
+                        TestDataGenerator.generateUniqueEmail(),
+                        TestDataGenerator.generatePassword()
+                }
+        );
+
+        String firstName = userDetails[0];
+        String lastName = userDetails[1];
+        String email = userDetails[2];
+        String password = userDetails[3];
 
         // Retrieve the student group ID
-        String groupId = GroupRequestBuilder.getGroupIdByName("Do Not Use");
+        String groupId = Allure.step("Retrieve the Do Not Use group ID",
+                () -> GroupRequestBuilder.getGroupIdByName("Do Not Use")
+        );
 
         // Build the registration payload
         Map<String, Object> payload = UserPayloadBuilder.createRegistrationPayload(
@@ -38,7 +59,9 @@ public class UpdateUserRoleTest {
                 );
 
         // Register the new user
-        Response registrationResponse = UserRequestBuilder.registerUser(payload);
+        Response registrationResponse = Allure.step("Register the new user",
+                () -> UserRequestBuilder.registerUser(payload)
+        );
 
         // Print the registration response to identify why the API returned 400
         //registrationResponse.then().log().all();
@@ -54,22 +77,28 @@ public class UpdateUserRoleTest {
         );
 
         // Retrieve the Super Admin authentication token
-        String adminToken = AuthManager.getAdminToken();
+        String adminToken = Allure.step("Authenticate as Super Admin",
+                () -> AuthManager.getAdminToken()
+        );
 
         // Approve the newly registered user
-        Response approvalResponse = AdminRequestBuilder.approveUser(userId, adminToken);
+        Response approvalResponse = Allure.step("Approve the newly registered user",
+                () -> AdminRequestBuilder.approveUser(userId, adminToken)
+        );
 
         Assert.assertEquals(approvalResponse.getStatusCode(), 200,
                 "User approval should return HTTP 200"
         );
 
         // Assign the Admin role to the approved user
-        Response roleResponse = AdminRequestBuilder.updateUserRole(
+        Response roleResponse = Allure.step(
+                "Assign Admin role to the approved user",
+                () -> AdminRequestBuilder.updateUserRole(
                         userId,
                         "admin",
                         adminToken
-                );
-
+                )
+        );
         // Print the role-update response
         //roleResponse.then().log().all();
 
@@ -90,35 +119,41 @@ public class UpdateUserRoleTest {
         );
 
         // Log in using the newly created Admin user's credentials
-        Response loginResponse = UserRequestBuilder.loginUser(email, password);
+        Response loginResponse = Allure.step(
+                "Log in using the newly created Admin user's credentials",
+                () -> UserRequestBuilder.loginUser(email, password)
+        );
 
        // Print the login response
         //loginResponse.then().log().all();
 
         // Verify that login was successful
-        Assert.assertEquals(loginResponse.getStatusCode(),
-                200,
-                "Admin user login should return HTTP 200"
-        );
+        Allure.step("Verify successful login and Admin role assignment", () -> {
 
-        // Verify the API reports successful login
-        Assert.assertTrue(loginResponse.jsonPath().getBoolean("success"),
-                "Admin user login should be successful"
-        );
+            Assert.assertEquals(loginResponse.getStatusCode(),
+                    200,
+                    "Admin user login should return HTTP 200"
+            );
 
-        // Verify that an authentication token was returned
-        String userToken = loginResponse.jsonPath().getString("data.token");
+            Assert.assertTrue(loginResponse.jsonPath().getBoolean("success"),
+                    "Admin user login should be successful"
+            );
 
-        Assert.assertNotNull(userToken, "Admin user login should return an authentication token"
-        );
+            String userToken = loginResponse.jsonPath().getString("data.token");
 
-        Assert.assertFalse(userToken.isBlank(), "Authentication token should not be blank"
-        );
+            Assert.assertNotNull(userToken,
+                    "Admin user login should return an authentication token"
+            );
 
-        // Verify that the logged-in user's role is Admin
-        Assert.assertEquals(loginResponse.jsonPath().getString("data.user.role"), "admin",
-                "Logged-in user should have the Admin role"
-        );
+            Assert.assertFalse(userToken.isBlank(),
+                    "Authentication token should not be blank"
+            );
+
+            Assert.assertEquals(loginResponse.jsonPath().getString("data.user.role"),
+                    "admin",
+                    "Logged-in user should have the Admin role"
+            );
+        });
 
         System.out.println("User successfully registered, approved and assigned Admin role.");
         System.out.println("User ID: " + userId);
