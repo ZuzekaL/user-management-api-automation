@@ -25,6 +25,6 @@ public class TestDataGenerator {
     }
 
     public static String generatePassword() {
-        return faker.internet().password(8, 16, true, true, true);
+        return faker.internet().password(8, 12, false, false, false) + "A1!";
     }
 }
