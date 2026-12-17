@@ -1,9 +1,7 @@
 package requestBuilder;
 import commons.Paths;
 import config.ApiConfig;
-import config.EnvironmentConfig;
 import io.restassured.response.Response;
-import java.util.LinkedHashMap;
 import java.util.Map;
 import static io.restassured.RestAssured.given;
 import payloadBuilder.AdminPayloadBuilder;

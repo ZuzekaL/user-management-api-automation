@@ -79,7 +79,6 @@ public class ApproveUserTest {
                 () -> AdminRequestBuilder.approveUser(userId, adminToken)
         );
 
-        // Print the approval response for inspection
         approvalResponse.then().log().all();
 
         // Verify that the API successfully approved the user

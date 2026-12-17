@@ -31,6 +31,9 @@ public class GroupRequestBuilder {
         }
       // Extract the list of groups from the "data" field in the JSON response
         List<Map<String, Object>> groups = response.jsonPath().getList("data");
+        if (groups == null || groups.isEmpty()) {
+            throw new RuntimeException("No groups were returned by the API");
+        }
 
         // Loop through each group returned by the API
         for (Map<String, Object> group : groups) {

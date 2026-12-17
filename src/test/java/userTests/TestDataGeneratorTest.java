@@ -1,6 +1,4 @@
-
 package userTests;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import utils.TestDataGenerator;
@@ -18,6 +16,12 @@ public class TestDataGeneratorTest {
         String lastName = TestDataGenerator.generateLastName();
         String email = TestDataGenerator.generateUniqueEmail();
         String password = TestDataGenerator.generatePassword();
+
+        // Generate another email to verify uniqueness
+        String secondEmail = TestDataGenerator.generateUniqueEmail();
+
+        // Verify that generated email addresses are unique
+        Assert.assertNotEquals(email, secondEmail, "Generated email addresses should be unique");
 
         // Verify that the first name is not null or empty
         Assert.assertNotNull(firstName, "First name should not be null");

@@ -63,8 +63,7 @@ public class UpdateUserRoleTest {
                 () -> UserRequestBuilder.registerUser(payload)
         );
 
-        // Print the registration response to identify why the API returned 400
-        registrationResponse.then().log().all();
+        //registrationResponse.then().log().all();
 
         Assert.assertEquals(registrationResponse.getStatusCode(),
                 201, "User registration should return HTTP 201"
