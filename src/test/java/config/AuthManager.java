@@ -1,21 +1,16 @@
 package config;
-
 import io.restassured.response.Response;
 import requestBuilder.AdminRequestBuilder;
 
 /**
  * Manages authentication tokens for protected API requests.
+ * Token = The credential used to access the protected destination.
  */
 public class AuthManager {
 
     // Store the authenticated admin token
     private static String adminToken;
 
-    /**
-     * Retrieves the Super Admin authentication token.
-     *
-     * @return JWT authentication token.
-     */
     public static String getAdminToken() {
 
         // Login only when no token has been stored
@@ -28,23 +23,18 @@ public class AuthManager {
             if (response.getStatusCode() != 200 ||
                     !response.jsonPath().getBoolean("success")) {
 
-                throw new RuntimeException(
-                        "Super Admin authentication failed"
-                );
+                throw new RuntimeException("Super Admin authentication failed");
             }
 
-            // Extract and store the JWT token
+            // Extract and store the JWT token from the response body
             adminToken = response.jsonPath().getString("data.token");
 
             // Ensure that a valid token was returned
             if (adminToken == null || adminToken.isBlank()) {
-                throw new RuntimeException(
-                        "Authentication token was not returned"
-                );
+                throw new RuntimeException("Authentication token was not returned");
             }
         }
 
-        // Return the stored token
         return adminToken;
     }
 }

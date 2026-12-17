@@ -2,15 +2,9 @@ package payloadBuilder;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-//What is a payload? A payload is the data we send to an API when making a request for example :registration
-
-/**
- * Builds request payloads for user-related API operations.
- */
 public class UserPayloadBuilder {
 
-
-     // Creates the request body required to register a new user.
+    // Creates the request body required to register a new user.
 
     public static Map<String, Object> createRegistrationPayload(
             String firstName,
@@ -34,5 +28,20 @@ public class UserPayloadBuilder {
         // Return the completed registration payload
         return payload;
     }
+
+    public static Map<String, Object> createLoginPayload(
+            String email,
+            String password) {
+
+        // Create the user login payload
+        Map<String, Object> loginPayload = new LinkedHashMap<>();
+
+        // Add the user's login credentials
+        loginPayload.put("email", email);
+        loginPayload.put("password", password);
+
+        return loginPayload;
+    }
+
 }
 

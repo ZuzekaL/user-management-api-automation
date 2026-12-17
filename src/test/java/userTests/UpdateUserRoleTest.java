@@ -25,7 +25,7 @@ public class UpdateUserRoleTest {
     @Story("Assign Admin Role to User")
     @Description("Verifies that a newly registered and approved user can be assigned the Admin role, log in successfully, and access their assigned role.")
     @Test
-    public void updateUserRoleTest() {
+    public void registerApproveAssignRoleAndLoginTest() {
 
         // Generate new user registration details
         String[] userDetails = Allure.step(
@@ -70,6 +70,7 @@ public class UpdateUserRoleTest {
                 201, "User registration should return HTTP 201"
         );
 
+
         // Extract the newly registered user's ID
         String userId = registrationResponse.jsonPath().getString("data.id");
 
@@ -91,16 +92,13 @@ public class UpdateUserRoleTest {
         );
 
         // Assign the Admin role to the approved user
-        Response roleResponse = Allure.step(
-                "Assign Admin role to the approved user",
+        Response roleResponse = Allure.step("Assign Admin role to the approved user",
                 () -> AdminRequestBuilder.updateUserRole(
                         userId,
                         "admin",
                         adminToken
                 )
         );
-        // Print the role-update response
-        //roleResponse.then().log().all();
 
         // Verify that the role update was successful
         Assert.assertEquals(roleResponse.getStatusCode(),
@@ -124,8 +122,6 @@ public class UpdateUserRoleTest {
                 () -> UserRequestBuilder.loginUser(email, password)
         );
 
-       // Print the login response
-        //loginResponse.then().log().all();
 
         // Verify that login was successful
         Allure.step("Verify successful login and Admin role assignment", () -> {
@@ -152,6 +148,11 @@ public class UpdateUserRoleTest {
             Assert.assertEquals(loginResponse.jsonPath().getString("data.user.role"),
                     "admin",
                     "Logged-in user should have the Admin role"
+            );
+
+            Assert.assertEquals(loginResponse.jsonPath().getString("data.user.email"),
+                    email,
+                    "Logged-in email should match the registered user's email"
             );
         });
 

@@ -23,8 +23,7 @@ public class GetGroupsTest {
     public void getDoNotUseGroupIdTest() {
 
         // Send a GET request to retrieve available groups
-        String groupId = Allure.step(
-                "Retrieve the Do Not Use group ID",
+        String groupId = Allure.step("Retrieve the Do Not Use group ID",
                 () -> GroupRequestBuilder.getGroupIdByName("Do Not Use")
         );
 
@@ -32,14 +31,10 @@ public class GetGroupsTest {
         System.out.println("Do Not Use Group ID: " + groupId);
         Allure.step("Validate the retrieved group ID", () -> {
 
-            Assert.assertNotNull(
-                    groupId,
-                    "Group ID should not be null"
+            Assert.assertNotNull(groupId, "Group ID should not be null"
             );
 
-            Assert.assertFalse(
-                    groupId.isEmpty(),
-                    "Group ID should not be empty"
+            Assert.assertFalse(groupId.isEmpty(), "Group ID should not be empty"
             );
         });
     }

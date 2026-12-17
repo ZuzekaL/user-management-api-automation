@@ -4,13 +4,9 @@ import config.ApiConfig;
 import io.restassured.response.Response;
 import java.util.List;
 import java.util.Map;
-
 import static io.restassured.RestAssured.given;
 
-/**
- * Handles API requests related to student groups.
- * This class is responsible for communicating with the Groups endpoint.
- */
+
 public class GroupRequestBuilder {
     public static Response getGroups() {
 

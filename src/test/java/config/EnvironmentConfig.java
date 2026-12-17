@@ -1,6 +1,4 @@
-
 package config;
-
 import io.github.cdimascio.dotenv.Dotenv;
 
 /**
@@ -41,23 +39,14 @@ public class EnvironmentConfig {
         return value;
     }
 
-    /**
-     * Retrieves the API base URL.
-     */
     public static String getBaseUrl() {
         return getRequiredValue("BASE_URL");
     }
 
-    /**
-     * Retrieves the existing Super Admin email.
-     */
     public static String getAdminEmail() {
         return getRequiredValue("ADMIN_EMAIL");
     }
 
-    /**
-     * Retrieves the existing Super Admin password.
-     */
     public static String getAdminPassword() {
         return getRequiredValue("ADMIN_PASSWORD");
     }

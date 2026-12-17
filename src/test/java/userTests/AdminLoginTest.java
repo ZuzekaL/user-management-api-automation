@@ -27,8 +27,7 @@ public class AdminLoginTest {
     public void adminLoginTest() {
 
         // Send the admin login request
-        Response response = Allure.step(
-                "Submit Super Admin login request",
+        Response response = Allure.step("Submit Super Admin login request",
                 () -> AdminRequestBuilder.adminLogin()
         );
 
@@ -83,22 +82,17 @@ public class AdminLoginTest {
     public void getAdminTokenTest() {
 
         // Retrieve the admin authentication token
-        String token = Allure.step(
-                "Retrieve Super Admin authentication token",
+        String token = Allure.step("Retrieve Super Admin authentication token",
                 () -> AuthManager.getAdminToken()
         );
 
         // Verify that the token is not null
         Allure.step("Validate the retrieved Admin authentication token", () -> {
 
-            Assert.assertNotNull(
-                    token,
-                    "Admin token should not be null"
+            Assert.assertNotNull(token, "Admin token should not be null"
             );
 
-            Assert.assertFalse(
-                    token.isBlank(),
-                    "Admin token should not be empty"
+            Assert.assertFalse(token.isBlank(), "Admin token should not be empty"
             );
         });
 

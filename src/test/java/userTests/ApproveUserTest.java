@@ -42,7 +42,7 @@ public class ApproveUserTest {
         String groupId = GroupRequestBuilder.getGroupIdByName("Do Not Use");
 
         // Build the registration payload
-        Map<String, Object> payload = UserPayloadBuilder.createRegistrationPayload(
+        Map<String, Object> registrationPayload = UserPayloadBuilder.createRegistrationPayload(
                         firstName,
                         lastName,
                         email,
@@ -53,7 +53,7 @@ public class ApproveUserTest {
 
         // Register the new user
         Response registrationResponse = Allure.step("Register a user for the approval scenario",
-                () -> UserRequestBuilder.registerUser(payload)
+                () -> UserRequestBuilder.registerUser(registrationPayload )
         );
         registrationResponse.then().log().all();
 
@@ -84,10 +84,23 @@ public class ApproveUserTest {
 
         // Verify that the API successfully approved the user
         Allure.step("Verify that the user was successfully approved", () -> {
-            Assert.assertEquals(
-                    approvalResponse.getStatusCode(),
+            Assert.assertEquals(approvalResponse.getStatusCode(),
                     200,
                     "User approval should return HTTP 200"
+            );
+
+            Assert.assertTrue(approvalResponse.jsonPath().getBoolean("success"),
+                    "Approval should be successful"
+            );
+
+            Assert.assertEquals(approvalResponse.jsonPath().getString("data.id"),
+                    userId,
+                    "The approved user ID should match the registered user ID"
+            );
+
+            Assert.assertEquals(approvalResponse.jsonPath().getString("data.approvalStatus"),
+                    "approved",
+                    "User approval status should be approved"
             );
         });
 
